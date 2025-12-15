@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories (Cliente Único)</title>
+    <link rel="stylesheet" href="proyecto24.css">
+</head>
+<body>
+
+    <main class="story-app">
+        <h1>Tus Historias</h1>
+        
+        <div id="story-list-container" class="story-list-container">
+            
+            <input type="file" id="story-upload-input" accept="image/*" class="hidden-input">
+            
+            <label for="story-upload-input" class="story-add-button">
+                <span>+</span>
+            </label>
+
+            </div>
+
+    </main>
+    
+    <div id="story-viewer-modal" class="story-viewer-modal hidden">
+        <div class="progress-bars-container" id="progress-bars-container">
+            </div>
+
+        <div class="story-content-area" id="story-content-area">
+            <button class="close-btn" onclick="closeStoryViewer()">×</button>
+            <div class="story-image-wrapper">
+                <img id="active-story-image" src="" alt="Historia de usuario" class="story-image">
+            </div>
+        </div>
+
+        <button class="nav-btn prev-btn" onclick="goToPreviousStory()">&#8249;</button>
+        <button class="nav-btn next-btn" onclick="goToNextStory()">&#8250;</button>
+    </div>
+
+    <canvas id="image-resize-canvas" style="display: none;"></canvas>
+
+    <script src="proyecto24.js"></script>
+</body>
+</html>

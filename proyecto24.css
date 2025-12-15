@@ -1,0 +1,208 @@
+/* Variables y Reseteo Básico */
+:root {
+    --primary-color: #3b82f6; /* Blue 500 */
+    --story-size: 60px;
+    --duration: 3s; /* Duración de la animación */
+}
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f4f4f5;
+    padding: 20px;
+}
+
+h1 {
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+/* --- Lista de Historias Superior --- */
+.story-list-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 10px 0;
+    margin-bottom: 30px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hidden-input {
+    display: none;
+}
+
+.story-add-button, .story-circle {
+    width: var(--story-size);
+    height: var(--story-size);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.story-add-button {
+    border: 2px solid #9ca3af; /* Gris */
+    background-color: #e5e7eb;
+    margin-left: 10px;
+}
+
+.story-add-button:hover {
+    background-color: #d1d5db;
+}
+
+.story-add-button span {
+    font-size: 28px;
+    color: #6b7280;
+    line-height: 1;
+}
+
+/* Estilo para historias sin ver (borde azul) */
+.story-circle {
+    border: 3px solid var(--primary-color);
+    background-color: #eee;
+    overflow: hidden;
+}
+
+/* Estilo para historias ya vistas (borde gris) */
+.story-circle.viewed {
+    border: 3px solid #d1d5db;
+}
+
+.story-circle:hover {
+    transform: scale(1.05);
+}
+
+/* --- Visor de Historias (Modal) --- */
+.story-viewer-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    touch-action: pan-y; /* Permite desplazamiento vertical nativo pero no horizontal */
+}
+
+.hidden {
+    display: none !important;
+}
+
+.progress-bars-container {
+    display: flex;
+    gap: 4px;
+    width: 90%; /* Ancho máximo en el modal */
+    max-width: 450px; /* Ancho típico de un teléfono */
+    padding: 8px 0;
+    position: absolute;
+    top: 0;
+}
+
+.progress-bar-slot {
+    flex-grow: 1;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #fff;
+    border-radius: 2px;
+}
+
+/* Animación para la barra de progreso */
+@keyframes fill-progress {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.progress-bar-slot.active .progress-fill {
+    animation: fill-progress var(--duration) linear forwards;
+}
+
+.progress-bar-slot.filled .progress-fill {
+    width: 100%; /* Para historias ya completadas */
+}
+
+/* Contenido y botones del visor */
+.story-content-area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.story-image-wrapper {
+    width: 90%;
+    height: 90%;
+    max-width: 450px;
+    max-height: 800px;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.story-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Botones de navegación (para clic) */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 50px;
+    cursor: pointer;
+    z-index: 5;
+    padding: 20px 10px;
+}
+
+.nav-btn:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.prev-btn {
+    left: 0;
+}
+
+.next-btn {
+    right: 0;
+}
